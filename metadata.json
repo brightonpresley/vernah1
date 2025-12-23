@@ -1,0 +1,9 @@
+{
+  "name": "VERNAH - The Student Ecosystem",
+  "description": "A high-res ecosystem for Zambian students featuring safe boarding houses, social networking, and secure payment processing.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

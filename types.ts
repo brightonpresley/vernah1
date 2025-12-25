@@ -1,4 +1,3 @@
-
 export enum Role {
   SUPER_ADMIN = 'SUPER_ADMIN',
   ADMIN = 'ADMIN',
@@ -6,7 +5,7 @@ export enum Role {
   OWNER = 'OWNER',
   AGENT = 'AGENT',
   STUDENT = 'STUDENT',
-  HOUSE_CHAT_ADMIN = 'HOUSE_CHAT_ADMIN'
+  HOUSE_CHAT_ADMIN = 'HOUSE_CHAT_ADMIN',
 }
 
 export interface User {
@@ -50,7 +49,11 @@ export interface Message {
   voiceUrl?: string;
   duration?: number;
   location?: { lat: number; lng: number; address?: string };
-  callLog?: { type: 'voice' | 'video'; duration?: number; status: 'missed' | 'completed' | 'declined' };
+  callLog?: {
+    type: 'voice' | 'video';
+    duration?: number;
+    status: 'missed' | 'completed' | 'declined';
+  };
 }
 
 export interface IssueReport {
@@ -126,6 +129,29 @@ export interface Transaction {
   description: string;
   status: 'pending' | 'processing' | 'completed' | 'failed';
   date: string;
+}
+
+export interface Comment {
+  id: string;
+  authorId: string;
+  authorName: string;
+  authorRole?: Role;
+  content: string;
+  timestamp: string;
+  likes: number;
+  replies?: Comment[];
+  parentId?: string;
+  entityType: 'post' | 'marketplace' | 'housing';
+  entityId: string;
+}
+
+export interface Share {
+  id: string;
+  userId: string;
+  entityType: 'post' | 'marketplace' | 'housing';
+  entityId: string;
+  platform: 'whatsapp' | 'facebook' | 'twitter' | 'copy' | 'email';
+  timestamp: string;
 }
 
 export interface Post {

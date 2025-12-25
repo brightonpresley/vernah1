@@ -66,6 +66,30 @@
 
         /* Allow hero texts to wrap cleanly on very small screens */
         .no-wrap-hero{ white-space: normal; word-break: break-word; }
+
+        /* Login page animations */
+        @keyframes shake {
+          0%, 100% { transform: translate(var(--tx, 0), 0); }
+          25% { transform: translate(calc(var(--tx, 0) - 10px), 0); }
+          75% { transform: translate(calc(var(--tx, 0) + 10px), 0); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+        @keyframes avoid-pulse {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4); }
+          50% { box-shadow: 0 0 0 12px rgba(255, 68, 68, 0); }
+        }
+        .animate-avoid-pulse {
+          animation: avoid-pulse 2s infinite ease-in-out;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .transition-all, .animate-shake, .animate-avoid-pulse {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+          }
+        }
     </style>
 <script type="importmap">
 {
